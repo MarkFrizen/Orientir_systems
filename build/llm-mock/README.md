@@ -18,21 +18,28 @@ python build/llm-mock/server.py
 
 - Адрес: `127.0.0.1:8765`, метод и путь: `POST /v1/chat/completions`.
 - Остановка: `Ctrl+C` в том же терминале (или закрыть окно терминала).
-- Порт занят: `OSError: [WinError 10048]` — сначала погасите предыдущий экземпляр; перезапуск просто снова занимает порт 8765.
+- Перед запуском убедитесь, что порт свободен:
+
+  ```powershell
+  Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue
+  ```
+
+  Пусто — порт свободен. Есть строка `Listen` (с `OwningProcess` — PID процесса) — мок уже запущен: остановите предыдущий экземпляр (`Ctrl+C` в его окне или `Stop-Process -Id <PID>`). `-ErrorAction SilentlyContinue` нужен потому, что на свободном порту командлет завершается ошибкой `ObjectNotFound`, а не пустым выводом.
+- Второй экземпляр на Windows **не гарантирует** ошибку занятого порта: `http.server.HTTPServer` включает `SO_REUSEADDR`, поэтому повторный `python build/llm-mock/server.py` может успешно напечатать строку запуска и молча работать поверх первого. Проверено на Windows 11: при уже запущенном моке второй экземпляр стартовал без `OSError: [WinError 10048]`, а `Get-NetTCPConnection` показывал один `Listen` с PID первого процесса — запросы продолжает обслуживать он. Поэтому проверяйте PID из `OwningProcess`, а не полагайтесь на ошибку запуска.
 - Сервер печатает лог запросов в консоль (`[mock] "POST /v1/chat/completions HTTP/1.1" 200 -`). В консоли с кодировкой cp1251 кириллица в логе может отображаться «кракозябрами» — это только консоль, на ответы не влияет.
 - Длинный запрос с маркером `[TIMEOUT]` держит соединение 15 секунд — это нормальное поведение мока.
-- Когда клиент обрывает соединение по своему таймауту, сервер печатает в лог `ConnectionResetError: [WinError 10054]` с трассировкой из `socketserver` — это шум от оборванного клиентом keep-alive, а не поломка мока: сервер продолжает обслуживать следующие запросы.
+- Когда клиент обрывает соединение по своему таймауту, сервер печатает в лог `ConnectionResetError: [WinError 10054]` и подобные ошибки сокета (`[WinError 10053]`, `BrokenPipeError`) с трассировкой из `socketserver` — это шум от оборванного клиентом соединения, а не поломка мока: сервер продолжает обслуживать следующие запросы.
 
 ## Авторизация и ошибки
 
 | Ситуация | Ответ |
 |---|---|
 | `Authorization: Bearer test` | 200 |
-| Другой (или пустой) `Authorization` | 401 `{"error":{"message":"Unauthorized","type":"invalid_request_error"}}` |
-| Путь не `/v1/chat/completions` | 404 `{"error":{"message":"Not Found","type":"invalid_request_error"}}` |
-| Тело не JSON / JSON не объект | 400 `{"error":{"message":"Invalid JSON body","type":"invalid_request_error"}}` |
+| Другой (или пустой) `Authorization` | 401 `{"error": {"message": "Unauthorized", "type": "invalid_request_error"}}` |
+| Путь не `/v1/chat/completions` | 404 `{"error": {"message": "Not Found", "type": "invalid_request_error"}}` |
+| Тело не JSON / JSON не объект | 400 `{"error": {"message": "Invalid JSON body", "type": "invalid_request_error"}}` |
 
-Модель проверяется формально: `model` в теле можно не указывать (он не влияет на ответ), ключевой параметр — `Authorization`. Для настройки мока: `Логин=mock-model`, `Пароль=test`.
+`model` в теле запроса **не проверяется и не читается** (в ответе всегда захардкожено `"model": "mock-model"`), его можно не указывать; единственный проверяемый заголовок — `Authorization`. Для настройки мока: `Логин=mock-model`, `Пароль=test`.
 
 ## Формат запроса, который шлёт клиент
 
@@ -80,7 +87,7 @@ python build/llm-mock/server.py
 | Маркер | Поведение | Когда клиент это видит |
 |---|---|---|
 | `[TIMEOUT]` | сервер спит 15 с, затем отвечает нормально | тайм-аут HTTP-клиента, если его таймаут меньше 15 с |
-| `[HTTP500]` | HTTP 500 `{"error":{"message":"Internal Server Error","type":"server_error"}}` | ошибка HTTP-запроса |
+| `[HTTP500]` | HTTP 500 `{"error": {"message": "Internal Server Error", "type": "server_error"}}` | ошибка HTTP-запроса |
 | `[BADJSON]` | HTTP 200, `content` = `это не JSON` | ответ не JSON → защитный разбор должен вернуть ошибку |
 | `[LOWCONF]` | `confidence` = `0.5`, тип определяется как обычно | низкая уверенность → ручная классификация |
 | `[UNKNOWN]` | `type` = `Несуществующий тип` | тип вне допустимого списка → защитный разбор должен отбросить |
@@ -202,6 +209,31 @@ $response.Content
 ```
 
 Ожидаемое значение `content`: `{"type":"Пищевое отравление","confidence":0.5}`.
+
+Про `\n` в этой строке: это именно два символа в тексте JSON — обратный слеш и `n`, а не настоящий перенос. В PowerShell одиночная here-string `@' ... '@` не раскрывает escape-последовательности, поэтому `\n` уходит в тело как есть, а `json.loads` на сервере превращает его в настоящий перевод строки. Не вставляйте в JSON-строку реальный перенос строки — это сделает JSON невалидным (сервер ответит 400).
+
+Если удобнее собрать пример 3 целиком (без правки примера 2), используйте:
+
+```powershell
+$json = @'
+{
+  "model": "mock-model",
+  "temperature": 0,
+  "messages": [
+    {"role": "system", "content": "Классифицируй инцидент. Ответь JSON с полями type и confidence."},
+    {"role": "user", "content": "Объект: Инцидент\nТекст: [LOWCONF] Турист госпитализирован с подозрением на отравление после ужина"}
+  ]
+}
+'@
+
+$response = Invoke-WebRequest -Uri "http://127.0.0.1:8765/v1/chat/completions" `
+  -Method Post -UseBasicParsing `
+  -Headers @{ Authorization = "Bearer test" } `
+  -ContentType "application/json; charset=utf-8" `
+  -Body ([System.Text.Encoding]::UTF8.GetBytes($json))
+
+$response.Content
+```
 
 Проверка маркера тайм-аута (запрос обязан завершиться ошибкой тайм-аута, если таймаут клиента меньше 15 с):
 
