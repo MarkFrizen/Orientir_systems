@@ -548,6 +548,17 @@
 		</right>
 	</object>
 	<object>
+		<name>DataProcessor.КлассификаторОбращений</name>
+		<right>
+			<name>Use</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>InformationRegister.АдресацияЗадач</name>
 		<right>
 			<name>Read</name>
