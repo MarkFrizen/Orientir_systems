@@ -6,5 +6,6 @@
 	<Command name="ChartOfCharacteristicTypes.ДополнительныеРеквизитыУслуг.StandardCommand.OpenList"><Visibility><xr:Common>false</xr:Common></Visibility></Command>
 	<Command name="Task.ЗадачаИсполнителя.StandardCommand.OpenList"><Visibility><xr:Common>false</xr:Common></Visibility></Command>
 	<Command name="InformationRegister.АдресацияЗадач.StandardCommand.OpenList"><Visibility><xr:Common>false</xr:Common></Visibility></Command>
+	<Command name="InformationRegister.ИсторияВызововИИ.StandardCommand.OpenList"><Visibility><xr:Common>false</xr:Common></Visibility></Command>
 </CommandsVisibility>
 </CommandInterface>

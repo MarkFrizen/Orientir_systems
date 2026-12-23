@@ -20,7 +20,9 @@
 				</v8:item>
 			</Explanation>
 			<Picture/>
-			<Content/>
+			<Content>
+			<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.КлассификаторОбращений</xr:Item>
+		</Content>
 		</Properties>
 		<ChildObjects>
 			<Subsystem>ЗаказыПоставщикам</Subsystem>
