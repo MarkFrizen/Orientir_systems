@@ -75,6 +75,19 @@ $MockHost = '127.0.0.1'
 $MockPort = 8765
 $WorkDir = Join-Path ([System.IO.Path]::GetTempPath()) 'ai-tests'
 
+# Лог прогона: артефакт с итогом каждого запуска (build\ai-tests-<timestamp>.log).
+$LogDir = Join-Path $ProjectRoot 'build'
+if (-not (Test-Path -LiteralPath $LogDir)) { [void](New-Item -ItemType Directory -Path $LogDir -Force) }
+$script:LogFile = Join-Path $LogDir ('ai-tests-{0}.log' -f (Get-Date -Format 'yyyyMMdd-HHmmss'))
+
+function Write-Log {
+    param([string]$Message)
+    Write-Host $Message
+    if (-not [string]::IsNullOrEmpty($script:LogFile)) {
+        Add-Content -LiteralPath $script:LogFile -Value $Message -Encoding UTF8
+    }
+}
+
 # Упорядоченный список сценариев прогона: порядок задан здесь, а не в
 # параметре, чтобы полный набор запускался одной командой без аргументов.
 # ai-journal идёт последним из проверок: он читает журнал, накопленный
@@ -162,7 +175,7 @@ function Test-MockListening {
 
 function Start-MockServer {
     if (Test-MockListening) {
-        Write-Host ("[ai-tests] порт {0} уже слушается - использую запущенный мок" -f $MockPort)
+        Write-Log ("[ai-tests] порт {0} уже слушается - использую запущенный мок" -f $MockPort)
         return $null
     }
 
@@ -177,14 +190,14 @@ function Start-MockServer {
         throw 'Не найден python в PATH - мок ИИ-сервиса поднять нечем.'
     }
 
-    Write-Host ("[ai-tests] запускаю мок: {0} {1}" -f $python, $MockScript)
+    Write-Log ("[ai-tests] запускаю мок: {0} {1}" -f $python, $MockScript)
     $process = Start-Process -FilePath $python -ArgumentList @('"' + $MockScript + '"') `
         -WorkingDirectory $ProjectRoot -PassThru -WindowStyle Hidden
 
     $deadline = (Get-Date).AddSeconds(15)
     while ((Get-Date) -lt $deadline) {
         if (Test-MockListening) {
-            Write-Host ("[ai-tests] мок отвечает на http://{0}:{1} (pid {2})" -f $MockHost, $MockPort, $process.Id)
+            Write-Log ("[ai-tests] мок отвечает на http://{0}:{1} (pid {2})" -f $MockHost, $MockPort, $process.Id)
             return $process
         }
         if ($process.HasExited) {
@@ -203,7 +216,7 @@ function Stop-MockServer {
     if ($null -eq $Process) { return }
     try {
         if (-not $Process.HasExited) {
-            Write-Host ("[ai-tests] останавливаю мок (pid {0})" -f $Process.Id)
+            Write-Log ("[ai-tests] останавливаю мок (pid {0})" -f $Process.Id)
             $Process.Kill()
             [void]$Process.WaitForExit(5000)
         }
@@ -227,27 +240,28 @@ if (-not (Test-Path -LiteralPath $WorkDir)) {
     [void](New-Item -ItemType Directory -Path $WorkDir -Force)
 }
 
-Write-Host ("[ai-tests] корень проекта: {0}" -f $ProjectRoot)
-Write-Host ("[ai-tests] рабочий каталог отчётов: {0}" -f $WorkDir)
-Write-Host ("[ai-tests] сценарии: {0}" -f ($ScenarioList -join ', '))
-Write-Host ''
+Write-Log ("[ai-tests] корень проекта: {0}" -f $ProjectRoot)
+Write-Log ("[ai-tests] рабочий каталог отчётов: {0}" -f $WorkDir)
+Write-Log ("[ai-tests] сценарии: {0}" -f ($ScenarioList -join ', '))
+Write-Log ("[ai-tests] лог прогона: {0}" -f $script:LogFile)
+Write-Log ''
 
 function Show-FailureDetails {
     param($Result)
 
     if (-not [string]::IsNullOrWhiteSpace($Result.Report)) {
-        Write-Host '--- отчёт ---'
+        Write-Log '--- отчёт ---'
         foreach ($line in ($Result.Report -split "`r?`n")) {
-            Write-Host ("    " + $line)
+            Write-Log ("    " + $line)
         }
-        Write-Host '-------------'
+        Write-Log '-------------'
     }
     else {
-        Write-Host '--- вывод обёртки ---'
+        Write-Log '--- вывод обёртки ---'
         foreach ($line in ($Result.Output -split "`r?`n")) {
-            if (-not [string]::IsNullOrWhiteSpace($line)) { Write-Host ("    " + $line) }
+            if (-not [string]::IsNullOrWhiteSpace($line)) { Write-Log ("    " + $line) }
         }
-        Write-Host '---------------------'
+        Write-Log '---------------------'
     }
 }
 
@@ -278,23 +292,23 @@ function Invoke-ServicePhase {
     # Сервисная фаза не входит в «ИТОГО: N/M»: это уборка, а не проверка
     # поведения конфигурации. Её падение видно отдельной строкой и делает
     # код возврата ненулевым.
-    Write-Host ("[ai-tests] {0}: {1} (уборка следов прогонов)" -f $Phase, $ServiceScenario)
+    Write-Log ("[ai-tests] {0}: {1} (уборка следов прогонов)" -f $Phase, $ServiceScenario)
 
     $result = Invoke-TestScenario -Name $ServiceScenario
 
     if ($result.Passed) {
-        Write-Host ("PASS {0} ({1}, код {2})" -f $ServiceScenario, $Phase, $result.ExitCode)
+        Write-Log ("PASS {0} ({1}, код {2})" -f $ServiceScenario, $Phase, $result.ExitCode)
         foreach ($line in ($result.Report -split "`r?`n")) {
-            if ($line -match '^(ОЧИСТКА|ВЕРДИКТ):') { Write-Host ("    " + $line) }
+            if ($line -match '^(ОЧИСТКА|ВЕРДИКТ):') { Write-Log ("    " + $line) }
         }
     }
     else {
         $script:serviceFailed = $true
-        Write-Host ("FAIL {0} ({1}), код обёртки {2}" -f $ServiceScenario, $Phase, $result.ExitCode)
+        Write-Log ("FAIL {0} ({1}), код обёртки {2}" -f $ServiceScenario, $Phase, $result.ExitCode)
         Show-FailureDetails -Result $result
     }
 
-    Write-Host ''
+    Write-Log ''
 }
 
 $passed = 0
@@ -306,7 +320,7 @@ $serviceFailed = $false
 $mockProcess = $null
 $mockProcess = Start-MockServer
 
-Write-Host ''
+Write-Log ''
 
 try {
     # Перед прогоном база очищается от следов прошлых запусков: иначе проверки
@@ -318,16 +332,16 @@ try {
 
         if ($result.Passed) {
             $passed++
-            Write-Host ("PASS {0} (код {1})" -f $name, $result.ExitCode)
+            Write-Log ("PASS {0} (код {1})" -f $name, $result.ExitCode)
         }
         else {
             $failed.Add($name)
-            Write-Host ("FAIL {0}: код обёртки {1}, вердикт PASS в отчёте: {2}" -f `
+            Write-Log ("FAIL {0}: код обёртки {1}, вердикт PASS в отчёте: {2}" -f `
                 $name, $result.ExitCode, $(if ($result.VerdictPass) { 'да' } else { 'нет' }))
             Show-FailureDetails -Result $result
         }
 
-        Write-Host ''
+        Write-Log ''
     }
 }
 finally {
@@ -343,15 +357,15 @@ finally {
 
 $total = $ScenarioList.Count
 
-Write-Host ("ИТОГО: {0}/{1}" -f $passed, $total)
+Write-Log ("ИТОГО: {0}/{1}" -f $passed, $total)
 
 if ($failed.Count -gt 0) {
-    Write-Host ("провалились: {0}" -f ($failed -join ', '))
+    Write-Log ("провалились: {0}" -f ($failed -join ', '))
     exit 1
 }
 
 if ($serviceFailed) {
-    Write-Host ("{0} не прошёл ни в одной из фаз - в базе могли остаться следы прогонов" -f $ServiceScenario)
+    Write-Log ("{0} не прошёл ни в одной из фаз - в базе могли остаться следы прогонов" -f $ServiceScenario)
     exit 1
 }
 
