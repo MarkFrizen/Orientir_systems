@@ -270,6 +270,7 @@
 			<CommonModule>ОбменCSV</CommonModule>
 			<CommonModule>ПроведениеДокументов</CommonModule>
 			<CommonModule>ЗадачиИсполнителям</CommonModule>
+			<CommonModule>РаботаСВнешнимиСервисами</CommonModule>
 			<Constant>ПорогСогласованияРуководителем</Constant>
 			<Catalog>СтраныМира</Catalog>
 			<Catalog>Валюты</Catalog>
