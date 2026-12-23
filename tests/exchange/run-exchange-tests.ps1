@@ -4,7 +4,7 @@
     Сквозной набор автотестов обмена CSV<->1С через драйвер ТестОбмена.epf.
 
 .DESCRIPTION
-    Прогоняет восемь сценариев драйвера (tests\exchange\run-driver.ps1), читает файл
+    Прогоняет десять сценариев драйвера (tests\exchange\run-driver.ps1), читает файл
     отчёта и сверяет с ожиданиями таблицы ниже две вещи:
       * вердикт обработки — первая строка вида «вердикт обработки: X» / «вердикт: X»
         (именно она говорит о состоявшемся обмене: PASS / ЧАСТИЧНО / FAIL);
@@ -26,16 +26,18 @@
       powershell -ExecutionPolicy Bypass -File tests\exchange\run-exchange-tests.ps1
 
 .NOTES
-    Таблица ожиданий (план 2026-10-21-add-csv-data-exchange-tasks-8.1-9.4, задача 36):
-      сценарий                          фикстура                     вердикт    единиц
-      import-nomenclature-valid         nomenclature-valid.csv       PASS       3
-      import-nomenclature-partial       nomenclature-partial.csv     ЧАСТИЧНО   2
-      import-nomenclature-bad-types     nomenclature-bad-types.csv   ЧАСТИЧНО   1
-      import-nomenclature-missing-ref   nomenclature-missing-ref.csv ЧАСТИЧНО   1
-      import-nomenclature-bad-header    bad-header.csv               FAIL       0
-      import-orders-valid               (файл готовит сам драйвер)   PASS       2
-      import-orders-broken-line         (файл готовит сам драйвер)   FAIL       0
-      import-orders-partial             (файл готовит сам драйвер)   ЧАСТИЧНО   1
+    Таблица ожиданий (десять сценариев):
+      сценарий                            фикстура                     вердикт    единиц
+      import-nomenclature-valid           nomenclature-valid.csv       PASS       3
+      import-nomenclature-double-load     nomenclature-valid.csv       PASS       3 (позиций в базе)
+      import-nomenclature-partial         nomenclature-partial.csv     ЧАСТИЧНО   2
+      import-nomenclature-bad-types       nomenclature-bad-types.csv   ЧАСТИЧНО   1
+      import-nomenclature-missing-ref     nomenclature-missing-ref.csv ЧАСТИЧНО   1
+      import-nomenclature-long-line       nomenclature-long-line.csv   FAIL       0 (позиций в базе)
+      import-nomenclature-bad-header      bad-header.csv               FAIL       0 (позиций в базе)
+      import-orders-valid                 (файл готовит сам драйвер)   PASS       2
+      import-orders-broken-line           (файл готовит сам драйвер)   FAIL       0
+      import-orders-partial               (файл готовит сам драйвер)   ЧАСТИЧНО   1
 #>
 
 [CmdletBinding()]
