@@ -318,6 +318,7 @@
 			<DataProcessor>ПросроченныеСрокиИSLA</DataProcessor>
 			<DataProcessor>СводкаСтатусов</DataProcessor>
 			<DataProcessor>ФормированиеЗапросовПоставщикам</DataProcessor>
+			<DataProcessor>КлассификаторОбращений</DataProcessor>
 			<InformationRegister>СтатусыПодтверждений</InformationRegister>
 			<InformationRegister>ПараметрыУслуг</InformationRegister>
 			<InformationRegister>ИсторияОбработокЗапросов</InformationRegister>
