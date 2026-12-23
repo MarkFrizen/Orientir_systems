@@ -325,6 +325,7 @@
 			<InformationRegister>НастройкиИнтеграций</InformationRegister>
 			<InformationRegister>ГрафикПеремещений</InformationRegister>
 			<InformationRegister>АдресацияЗадач</InformationRegister>
+			<InformationRegister>ИсторияВызововИИ</InformationRegister>
 			<AccumulationRegister>ВзаиморасчётыПоПретензиям</AccumulationRegister>
 			<AccumulationRegister>ШтрафыИКомпенсации</AccumulationRegister>
 			<AccumulationRegister>KPIОператоров</AccumulationRegister>
