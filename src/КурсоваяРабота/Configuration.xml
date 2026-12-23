@@ -311,6 +311,7 @@
 			<Enum>ВидыИнтеграций</Enum>
 			<Enum>ВидыОперацийKPI</Enum>
 			<Enum>Должности</Enum>
+			<Enum>СтатусыВызоваИИ</Enum>
 			<DataProcessor>ОбменСФайлами</DataProcessor>
 			<DataProcessor>ПересчётТайминговМаршрутов</DataProcessor>
 			<DataProcessor>ПросроченныеСрокиИSLA</DataProcessor>
