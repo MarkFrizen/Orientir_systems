@@ -31,6 +31,17 @@
 					<CommandName>Form.Command.РассчитатьСрокSLA</CommandName>
 					<ExtendedTooltip name="РассчитатьСрокSLAРасширеннаяПодсказка" id="93"/>
 				</Button>
+				<Button name="Классифицировать" id="94">
+					<CommandName>Form.Command.Классифицировать</CommandName>
+					<ExtendedTooltip name="КлассифицироватьРасширеннаяПодсказка" id="95">
+						<Title>
+							<v8:item>
+								<v8:lang>ru</v8:lang>
+								<v8:content>Классификация текста обращения ИИ-сервисом с подтверждением сотрудником</v8:content>
+							</v8:item>
+						</Title>
+					</ExtendedTooltip>
+				</Button>
 			</ChildItems>
 		</UsualGroup>
 		<Pages name="ГруппаСтраницы" id="1">
@@ -478,5 +489,14 @@
 				</v8:item>
 			</Title>
 			<Action>РассчитатьСрокSLA</Action>
+		</Command>
+		<Command name="Классифицировать" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Классифицировать</v8:content>
+				</v8:item>
+			</Title>
+			<Action>Классифицировать</Action>
 		</Command>
 	</Commands></Form>
