@@ -111,10 +111,6 @@ $DefaultScenarios = @(
 # входит в список проверок и не считается в «ИТОГО: N/M».
 $ServiceScenario = 'ai-purge'
 
-# Проверка неверного адреса: при обрыве оставляет «not-a-url» в настройках
-# базы, поэтому в набор по умолчанию не входит (см. справку выше).
-$ExcludedScenarios = @('ai-badaddr')
-
 $ScenarioList = @($Scenario -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' })
 if ($ScenarioList.Count -eq 0) {
     $ScenarioList = $DefaultScenarios
