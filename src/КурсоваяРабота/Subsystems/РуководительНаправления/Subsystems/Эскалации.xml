@@ -19,6 +19,7 @@
 				<xr:Item xsi:type="xr:MDObjectRef">BusinessProcess.КонтрольПодтверждений</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">BusinessProcess.ОбработкаЗапросаТуриста</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">DataProcessor.ПросроченныеСрокиИSLA</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Task.ЗадачаИсполнителя</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>
