@@ -291,14 +291,4 @@
 			</Title>
 			<Action>РассчитатьКомпенсацию</Action>
 		</Command>
-	</Commands>
-	<CommandInterface>
-		<NavigationPanel>
-			<Item>
-				<Command>Document.ПретензияПоставщику.StandardCommand.Movements</Command>
-				<Type>Auto</Type>
-				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
-			</Item>
-		</NavigationPanel>
-	</CommandInterface>
-</Form>
+	</Commands></Form>

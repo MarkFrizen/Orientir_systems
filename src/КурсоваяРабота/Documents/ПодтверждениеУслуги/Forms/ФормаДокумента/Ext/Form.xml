@@ -441,14 +441,4 @@
 			</Title>
 			<Action>ВыполнитьСверку</Action>
 		</Command>
-	</Commands>
-	<CommandInterface>
-		<NavigationPanel>
-			<Item>
-				<Command>Document.ПодтверждениеУслуги.StandardCommand.Movements</Command>
-				<Type>Auto</Type>
-				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
-			</Item>
-		</NavigationPanel>
-	</CommandInterface>
-</Form>
+	</Commands></Form>

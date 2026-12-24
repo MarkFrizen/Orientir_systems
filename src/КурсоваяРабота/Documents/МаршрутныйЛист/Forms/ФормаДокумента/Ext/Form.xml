@@ -190,14 +190,4 @@
 			</Title>
 			<Action>ПересчитатьТайминги</Action>
 		</Command>
-	</Commands>
-	<CommandInterface>
-		<NavigationPanel>
-			<Item>
-				<Command>Document.МаршрутныйЛист.StandardCommand.Movements</Command>
-				<Type>Auto</Type>
-				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
-			</Item>
-		</NavigationPanel>
-	</CommandInterface>
-</Form>
+	</Commands></Form>

@@ -336,14 +336,4 @@
 			</Title>
 			<Action>ПересчитатьСтруктуру</Action>
 		</Command>
-	</Commands>
-	<CommandInterface>
-		<NavigationPanel>
-			<Item>
-				<Command>Document.АктОКомпенсации.StandardCommand.Movements</Command>
-				<Type>Auto</Type>
-				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
-			</Item>
-		</NavigationPanel>
-	</CommandInterface>
-</Form>
+	</Commands></Form>

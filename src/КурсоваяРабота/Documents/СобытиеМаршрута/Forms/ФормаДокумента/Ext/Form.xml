@@ -265,8 +265,4 @@
 			</Title>
 			<Action>ПересчитатьЛокальноеВремя</Action>
 		</Command>
-	</Commands>
-	<CommandInterface>
-		<NavigationPanel/>
-	</CommandInterface>
-</Form>
+	</Commands></Form>
