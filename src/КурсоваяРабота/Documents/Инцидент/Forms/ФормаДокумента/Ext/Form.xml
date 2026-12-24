@@ -36,7 +36,8 @@
 					<ExtendedTooltip name="КлассифицироватьРасширеннаяПодсказка" id="101"/>
 				</Button>
 			</ChildItems>
-		</UsualGroup>
+		</UsualGroup>
+
 		<Pages name="ГруппаСтраницы" id="1">
 			<ExtendedTooltip name="ГруппаСтраницыРасширеннаяПодсказка" id="2"/>
 			<ChildItems>
@@ -325,6 +326,52 @@
 											</v8:item>
 										</Title>
 									</ExtendedTooltip>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="ГруппаИсторияОбработки" id="102">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>История обработки</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="ГруппаИсторияОбработкиРасширеннаяПодсказка" id="103"/>
+					<ChildItems>
+						<Table name="ИсторияОбработки" id="104">
+							<DataPath>Объект.ИсторияОбработки</DataPath>
+							<ContextMenu name="ИсторияОбработкиКонтекстноеМеню" id="105"/>
+							<AutoCommandBar name="ИсторияОбработкиКоманднаяПанель" id="106"/>
+							<SearchStringAddition name="ИсторияОбработкиСтрокаПоиска" id="107"/>
+							<ViewStatusAddition name="ИсторияОбработкиСостояниеПросмотра" id="108"/>
+							<SearchControlAddition name="ИсторияОбработкиУправлениеПоиском" id="109"/>
+							<ChildItems>
+								<LabelField name="ИсторияОбработкиНомерСтроки" id="110">
+									<DataPath>Объект.ИсторияОбработки.LineNumber</DataPath>
+									<ContextMenu name="ИсторияОбработкиНомерСтрокиКонтекстноеМеню" id="111"/>
+									<ExtendedTooltip name="ИсторияОбработкиНомерСтрокиРасширеннаяПодсказка" id="112"/>
+								</LabelField>
+								<InputField name="ИсторияОбработкиДатаВремя" id="113">
+									<DataPath>Объект.ИсторияОбработки.ДатаВремя</DataPath>
+									<ContextMenu name="ИсторияОбработкиДатаВремяКонтекстноеМеню" id="114"/>
+									<ExtendedTooltip name="ИсторияОбработкиДатаВремяРасширеннаяПодсказка" id="115"/>
+								</InputField>
+								<InputField name="ИсторияОбработкиСотрудник" id="116">
+									<DataPath>Объект.ИсторияОбработки.Сотрудник</DataPath>
+									<ContextMenu name="ИсторияОбработкиСотрудникКонтекстноеМеню" id="117"/>
+									<ExtendedTooltip name="ИсторияОбработкиСотрудникРасширеннаяПодсказка" id="118"/>
+								</InputField>
+								<InputField name="ИсторияОбработкиДействие" id="119">
+									<DataPath>Объект.ИсторияОбработки.Действие</DataPath>
+									<ContextMenu name="ИсторияОбработкиДействиеКонтекстноеМеню" id="120"/>
+									<ExtendedTooltip name="ИсторияОбработкиДействиеРасширеннаяПодсказка" id="121"/>
+								</InputField>
+								<InputField name="ИсторияОбработкиКомментарий" id="122">
+									<DataPath>Объект.ИсторияОбработки.Комментарий</DataPath>
+									<ContextMenu name="ИсторияОбработкиКомментарийКонтекстноеМеню" id="123"/>
+									<ExtendedTooltip name="ИсторияОбработкиКомментарийРасширеннаяПодсказка" id="124"/>
 								</InputField>
 							</ChildItems>
 						</Table>
