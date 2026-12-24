@@ -108,10 +108,16 @@
 					<ContextMenu name="ДатаКонтекстноеМеню" id="26"/>
 					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="27"/>
 				</InputField>
-				<InputField name="Описание" id="28">
-					<DataPath>Список.Описание</DataPath>
-					<ContextMenu name="ОписаниеКонтекстноеМеню" id="29"/>
-					<ExtendedTooltip name="ОписаниеРасширеннаяПодсказка" id="30"/>
+				<InputField name="Наименование" id="28">
+					<DataPath>Список.Наименование</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Описание</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="НаименованиеКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="НаименованиеРасширеннаяПодсказка" id="30"/>
 				</InputField>
 				<InputField name="Исполнитель" id="31">
 					<DataPath>Список.Исполнитель</DataPath>
@@ -141,7 +147,7 @@
 	Задачи.Ссылка КАК Ссылка,
 	Задачи.Номер КАК Номер,
 	Задачи.Дата КАК Дата,
-	Задачи.Наименование КАК Описание,
+	Задачи.Наименование КАК Наименование,
 	Задачи.Выполнена КАК Выполнена,
 	Задачи.Исполнитель КАК Исполнитель
 ИЗ
