@@ -91,7 +91,11 @@ $WorkDir = Join-Path ([System.IO.Path]::GetTempPath()) 'posting-tests'
 
 # Упорядоченный список сценариев прогона: порядок задан здесь, а не в
 # параметре, чтобы полный набор запускался одной командой без аргументов.
-$DefaultScenarios = @('selftest', 'task-addressing', 'post-order', 'post-confirmation', 'post-route', 'post-route-correction', 'post-event', 'post-tourist-request', 'post-incident', 'post-claim', 'post-compensation-act', 'proc-requests', 'proc-timings', 'proc-overdue', 'proc-summary', 'query-saldo', 'query-kpi', 'integrity', 'errors-dates', 'errors-amounts', 'verify-snapshot', 'role-post-order', 'role-post-confirmation', 'role-post-request-critical', 'role-post-route', 'role-post-correction', 'role-post-incident', 'role-post-claim', 'role-post-act', 'role-unpost', 'role-register-lists', 'role-guide-cards')
+$DefaultScenarios = @('selftest', 'task-addressing', 'post-order', 'post-confirmation', 'post-route', 'post-route-correction', 'post-event', 'post-tourist-request', 'post-incident', 'post-claim', 'post-compensation-act', 'proc-requests', 'proc-timings', 'proc-overdue', 'proc-summary', 'query-saldo', 'query-kpi', 'integrity', 'errors-dates', 'errors-amounts', 'verify-snapshot', 'role-post-order', 'role-post-confirmation', 'role-post-request-critical', 'role-post-route', 'role-post-correction', 'role-post-incident', 'role-post-claim', 'role-post-act', 'role-unpost', 'role-register-lists', 'role-guide-cards', 'history-status')
+# history-status стоит ПОСЛЕ verify-snapshot, как и ролевые сценарии: он создаёт
+# собственные объекты с маркером ТЕСТ: и оставляет их финальной сервисной фазе
+# purge-test, поэтому до снимка демонстрационного набора такие объекты не должны
+# существовать (verify-snapshot считает все непомеченные документы набора).
 
 # Таблица сценарий→пользователь: ролевые сценарии доказывают, что проведение,
 # отмена и чтение работают под учётками профилей, а не только под
