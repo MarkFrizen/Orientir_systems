@@ -22,6 +22,12 @@
 .PARAMETER ReportFile
     Путь к файлу отчёта. Драйвер создаёт его заново, поэтому старый удаляется до запуска.
 
+.PARAMETER UserName
+    Пользователь, от имени которого запускается сценарий. По умолчанию
+    Администратор; ролевые сценарии запускаются под тестовыми учётками
+    (ОператорСопровождения, КоординаторЛогистики, МенеджерПоПретензиям,
+    ТурГид).
+
 .PARAMETER TimeoutSeconds
     Таймаут ожидания 1cv8.exe, по умолчанию 30 секунд. По истечении таймаута
     процесс убивается и возвращается код 1: висящая 1С почти всегда означает
@@ -48,6 +54,8 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$ReportFile,
 
+    [string]$UserName = 'Администратор',
+
     [int]$TimeoutSeconds = 30
 )
 
@@ -60,7 +68,6 @@ try { $OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 $ProjectRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $ConfigPath = Join-Path $ProjectRoot '.v8-project.json'
 $EpfPath = Join-Path (Join-Path $ProjectRoot 'build') 'ТестПроведения.epf'
-$UserName = 'Администратор'
 
 function Get-ProjectSettings {
     param([string]$Path)
@@ -124,9 +131,13 @@ function Stop-OneCProcesses {
 
 $settings = Get-ProjectSettings -Path $ConfigPath
 
-$exePath = Join-Path $settings.V8Path '1cv8.exe'
+# Профили ролей выдают право только на тонкий клиент (ThinClient), поэтому
+# ролевые сценарии запускаются через 1cv8c.exe; под Администратором
+# сохраняется прежний толстый клиент 1cv8.exe.
+$exeName = if ($UserName -eq 'Администратор') { '1cv8.exe' } else { '1cv8c.exe' }
+$exePath = Join-Path $settings.V8Path $exeName
 if (-not (Test-Path -LiteralPath $exePath)) {
-    throw "Не найден 1cv8.exe по пути v8path: $exePath"
+    throw "Не найден $exeName по пути v8path: $exePath"
 }
 if (-not (Test-Path -LiteralPath $EpfPath)) {
     throw "Не найдена собранная обработка: $EpfPath (соберите её через epf-build)"
@@ -154,7 +165,7 @@ $argumentLine = 'ENTERPRISE /F "' + $settings.DatabasePath + '" /N"' + $UserName
     ' /DisableStartupDialogs'
 
 Write-Host ("[run-driver] база: {0} ({1})" -f $settings.DatabaseId, $settings.DatabasePath)
-Write-Host ("[run-driver] команда: 1cv8.exe " + $argumentLine)
+Write-Host ("[run-driver] команда: " + $exeName + " " + $argumentLine)
 
 $timeoutMs = $TimeoutSeconds * 1000
 $exitCode = $null

@@ -61,6 +61,11 @@
     Сценарии драйвера через запятую. По умолчанию - весь список
     $DefaultScenarios.
 
+.PARAMETER UserName
+    Пользователь, под которым запускать сценарии, не входящие в таблицу
+    сценарий→пользователь. По умолчанию Администратор; ролевые сценарии
+    всегда запускаются под своей тестовой учёткой из таблицы.
+
 .PARAMETER TimeoutSeconds
     Таймаут одного запуска 1cv8.exe, передаётся обёртке. По умолчанию 30
     секунд: висящая дольше 1С почти всегда означает модальный диалог, а не
@@ -70,6 +75,7 @@
 [CmdletBinding()]
 param(
     [string]$Scenario = '',
+    [string]$UserName = '',
     [int]$TimeoutSeconds = 30
 )
 
@@ -85,7 +91,26 @@ $WorkDir = Join-Path ([System.IO.Path]::GetTempPath()) 'posting-tests'
 
 # Упорядоченный список сценариев прогона: порядок задан здесь, а не в
 # параметре, чтобы полный набор запускался одной командой без аргументов.
-$DefaultScenarios = @('selftest', 'task-addressing', 'post-order', 'post-confirmation', 'post-route', 'post-route-correction', 'post-event', 'post-tourist-request', 'post-incident', 'post-claim', 'post-compensation-act', 'proc-requests', 'proc-timings', 'proc-overdue', 'proc-summary', 'query-saldo', 'query-kpi', 'integrity', 'errors-dates', 'errors-amounts', 'verify-snapshot')
+$DefaultScenarios = @('selftest', 'task-addressing', 'post-order', 'post-confirmation', 'post-route', 'post-route-correction', 'post-event', 'post-tourist-request', 'post-incident', 'post-claim', 'post-compensation-act', 'proc-requests', 'proc-timings', 'proc-overdue', 'proc-summary', 'query-saldo', 'query-kpi', 'integrity', 'errors-dates', 'errors-amounts', 'verify-snapshot', 'role-post-order', 'role-post-confirmation', 'role-post-request-critical', 'role-post-route', 'role-post-correction', 'role-post-incident', 'role-post-claim', 'role-post-act', 'role-unpost', 'role-register-lists', 'role-guide-cards')
+
+# Таблица сценарий→пользователь: ролевые сценарии доказывают, что проведение,
+# отмена и чтение работают под учётками профилей, а не только под
+# Администратором. Остальные сценарии (включая purge-test) идут под
+# Администратором либо под -UserName, если он задан.
+$ScenarioUsers = @{
+    'role-post-order'            = 'ОператорСопровождения'
+    'role-post-confirmation'     = 'ОператорСопровождения'
+    'role-post-request-critical' = 'ОператорСопровождения'
+    'role-post-route'            = 'КоординаторЛогистики'
+    'role-post-correction'       = 'КоординаторЛогистики'
+    'role-post-incident'         = 'МенеджерПоПретензиям'
+    'role-post-claim'            = 'МенеджерПоПретензиям'
+    'role-post-act'              = 'МенеджерПоПретензиям'
+    'role-unpost'                = 'ОператорСопровождения'
+    'role-register-lists'        = 'КоординаторЛогистики'
+    'role-guide-cards'           = 'ТурГид'
+}
+$DefaultUser = if ([string]::IsNullOrWhiteSpace($UserName)) { 'Администратор' } else { $UserName }
 
 # Сервисный сценарий драйвера: уборка объектов, созданных прогонами. Он не
 # входит в список проверок и не считается в «ИТОГО: N/M».
@@ -94,6 +119,16 @@ $ServiceScenario = 'purge-test'
 $ScenarioList = @($Scenario -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' })
 if ($ScenarioList.Count -eq 0) {
     $ScenarioList = $DefaultScenarios
+}
+
+function Get-ScenarioUser {
+    param([string]$Name)
+
+    if ($ScenarioUsers.ContainsKey($Name)) {
+        return $ScenarioUsers[$Name]
+    }
+
+    return $DefaultUser
 }
 
 function Invoke-DriverScenario {
@@ -112,6 +147,7 @@ function Invoke-DriverScenario {
         '-Scenario', $Name
         '-DataFile', ('"' + $DataFile + '"')
         '-ReportFile', ('"' + $ReportFile + '"')
+        '-UserName', (Get-ScenarioUser -Name $Name)
         '-TimeoutSeconds', [string]$TimeoutSeconds
     )
 
