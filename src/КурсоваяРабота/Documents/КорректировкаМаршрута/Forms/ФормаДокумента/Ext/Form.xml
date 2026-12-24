@@ -310,4 +310,14 @@
 			</Title>
 			<Action>ПрименитьКорректировку</Action>
 		</Command>
-	</Commands></Form>
+	</Commands>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>Document.КорректировкаМаршрута.StandardCommand.Movements</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>

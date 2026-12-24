@@ -531,4 +531,14 @@
 			</Title>
 			<Action>ПересчитатьСуммы</Action>
 		</Command>
-	</Commands></Form>
+	</Commands>
+	<CommandInterface>
+		<NavigationPanel>
+			<Item>
+				<Command>Document.ЗаказПоставщику.StandardCommand.Movements</Command>
+				<Type>Auto</Type>
+				<CommandGroup>FormNavigationPanelGoTo</CommandGroup>
+			</Item>
+		</NavigationPanel>
+	</CommandInterface>
+</Form>
