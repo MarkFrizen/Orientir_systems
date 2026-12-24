@@ -98,6 +98,7 @@ $DefaultScenarios = @('selftest', 'task-addressing', 'post-order', 'post-confirm
 # Администратором. Остальные сценарии (включая purge-test) идут под
 # Администратором либо под -UserName, если он задан.
 $ScenarioUsers = @{
+    'purge-test'                 = 'Администратор'
     'role-post-order'            = 'ОператорСопровождения'
     'role-post-confirmation'     = 'ОператорСопровождения'
     'role-post-request-critical' = 'ОператорСопровождения'
