@@ -42,6 +42,10 @@
 						</Title>
 					</ExtendedTooltip>
 				</Button>
+				<Button name="ДвиженияДокумента" id="96">
+					<CommandName>Form.Command.ДвиженияДокумента</CommandName>
+					<ExtendedTooltip name="ДвиженияДокументаРасширеннаяПодсказка" id="97"/>
+				</Button>
 			</ChildItems>
 		</UsualGroup>
 		<Pages name="ГруппаСтраницы" id="1">
@@ -498,5 +502,14 @@
 				</v8:item>
 			</Title>
 			<Action>Классифицировать</Action>
+		</Command>
+		<Command name="ДвиженияДокумента" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Движения документа</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ДвиженияДокументаОбработка</Action>
 		</Command>
 	</Commands></Form>

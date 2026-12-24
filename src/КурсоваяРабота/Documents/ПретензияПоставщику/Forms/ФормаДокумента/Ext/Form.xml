@@ -35,6 +35,10 @@
 					<CommandName>Form.Command.РассчитатьКомпенсацию</CommandName>
 					<ExtendedTooltip name="РассчитатьКомпенсациюРасширеннаяПодсказка" id="50"/>
 				</Button>
+				<Button name="ДвиженияДокумента" id="51">
+					<CommandName>Form.Command.ДвиженияДокумента</CommandName>
+					<ExtendedTooltip name="ДвиженияДокументаРасширеннаяПодсказка" id="52"/>
+				</Button>
 			</ChildItems>
 		</UsualGroup>
 		<UsualGroup name="ГруппаШапка" id="1">
@@ -290,5 +294,14 @@
 				</v8:item>
 			</Title>
 			<Action>РассчитатьКомпенсацию</Action>
+		</Command>
+		<Command name="ДвиженияДокумента" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Движения документа</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ДвиженияДокументаОбработка</Action>
 		</Command>
 	</Commands></Form>

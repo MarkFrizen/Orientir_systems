@@ -27,6 +27,10 @@
 					<CommandName>Form.Command.ВыполнитьСверку</CommandName>
 					<ExtendedTooltip name="ВыполнитьСверкуРасширеннаяПодсказка" id="94"/>
 				</Button>
+				<Button name="ДвиженияДокумента" id="98">
+					<CommandName>Form.Command.ДвиженияДокумента</CommandName>
+					<ExtendedTooltip name="ДвиженияДокументаРасширеннаяПодсказка" id="99"/>
+				</Button>
 			</ChildItems>
 		</UsualGroup>
 
@@ -440,5 +444,14 @@
 				</v8:item>
 			</Title>
 			<Action>ВыполнитьСверку</Action>
+		</Command>
+		<Command name="ДвиженияДокумента" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Движения документа</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ДвиженияДокументаОбработка</Action>
 		</Command>
 	</Commands></Form>

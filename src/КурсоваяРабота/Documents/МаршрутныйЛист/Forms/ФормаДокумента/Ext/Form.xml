@@ -31,6 +31,10 @@
 					<CommandName>Form.Command.ПересчитатьТайминги</CommandName>
 					<ExtendedTooltip name="ПересчитатьТаймингиРасширеннаяПодсказка" id="36"/>
 				</Button>
+				<Button name="ДвиженияДокумента" id="37">
+					<CommandName>Form.Command.ДвиженияДокумента</CommandName>
+					<ExtendedTooltip name="ДвиженияДокументаРасширеннаяПодсказка" id="38"/>
+				</Button>
 			</ChildItems>
 		</UsualGroup>
 		<UsualGroup name="ГруппаШапка" id="1">
@@ -189,5 +193,14 @@
 				</v8:item>
 			</Title>
 			<Action>ПересчитатьТайминги</Action>
+		</Command>
+		<Command name="ДвиженияДокумента" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Движения документа</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ДвиженияДокументаОбработка</Action>
 		</Command>
 	</Commands></Form>

@@ -31,6 +31,10 @@
 					<CommandName>Form.Command.ПересчитатьСтруктуру</CommandName>
 					<ExtendedTooltip name="ПересчитатьСтруктуруРасширеннаяПодсказка" id="81"/>
 				</Button>
+				<Button name="ДвиженияДокумента" id="82">
+					<CommandName>Form.Command.ДвиженияДокумента</CommandName>
+					<ExtendedTooltip name="ДвиженияДокументаРасширеннаяПодсказка" id="83"/>
+				</Button>
 			</ChildItems>
 		</UsualGroup>
 		<Pages name="ГруппаСтраницы" id="1">
@@ -335,5 +339,14 @@
 				</v8:item>
 			</Title>
 			<Action>ПересчитатьСтруктуру</Action>
+		</Command>
+		<Command name="ДвиженияДокумента" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Движения документа</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ДвиженияДокументаОбработка</Action>
 		</Command>
 	</Commands></Form>

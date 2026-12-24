@@ -271,7 +271,9 @@
 			<CommonModule>ПроведениеДокументов</CommonModule>
 			<CommonModule>ЗадачиИсполнителям</CommonModule>
 			<CommonModule>РаботаСВнешнимиСервисами</CommonModule>
+			<CommonModule>ДвиженияДокументов</CommonModule>
 			<Constant>ПорогСогласованияРуководителем</Constant>
+			<CommonForm>ДвиженияДокументаВыбор</CommonForm>
 			<Catalog>СтраныМира</Catalog>
 			<Catalog>Валюты</Catalog>
 			<Catalog>Пользователи</Catalog>
