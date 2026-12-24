@@ -273,7 +273,7 @@
 			<ChoiceDataGetModeOnInputByString>Directly</ChoiceDataGetModeOnInputByString>
 			<CreateOnInput>DontUse</CreateOnInput>
 			<DefaultObjectForm/>
-			<DefaultListForm/>
+			<DefaultListForm>Task.ЗадачаИсполнителя.Form.ФормаСписка</DefaultListForm>
 			<DefaultChoiceForm/>
 			<AuxiliaryObjectForm/>
 			<AuxiliaryListForm/>
@@ -333,6 +333,7 @@
 					<DataHistory>Use</DataHistory>
 				</Properties>
 			</AddressingAttribute>
+			<Form>ФормаСписка</Form>
 		</ChildObjects>
 	</Task>
 </MetaDataObject>
